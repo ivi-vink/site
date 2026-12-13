@@ -1,1 +1,6 @@
+# Gleam build output, for both packages. The controller's `git clean`
+# keeps site/build/ for incremental compiles.
 build/
+erl_crash.dump
+# Blogatto output.
+/site/dist/
