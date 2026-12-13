@@ -10,20 +10,27 @@ import blogatto/config/robots
 import blogatto/config/sitemap
 import blogatto/error
 import blogatto/post.{type Post}
+import envoy
 import gleam/io
 import gleam/list
+import gleam/result
 import gleam/time/timestamp
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
 import lustre/server_component
 
-/// Absolute URLs in the feed and sitemap use this.
-const site_url = "https://blog.example.com"
+/// Absolute URLs in the feed and sitemap use https://blog.$HUB_DOMAIN. The
+/// hub's manager unit loads HUB_DOMAIN from /etc/hub.env; local builds without
+/// it get local.localhost, the domain of the hub's `make run`.
+fn site_url() -> String {
+  "https://blog." <> result.unwrap(envoy.get("HUB_DOMAIN"), "local.localhost")
+}
 
 const title = "Blog"
 
 pub fn main() -> Nil {
+  let site_url = site_url()
   let cfg =
     config.new(site_url)
     |> config.output_dir("./dist")
