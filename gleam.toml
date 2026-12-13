@@ -1,0 +1,7 @@
+name = "site_controller"
+version = "0.1.0"
+description = "Rebuilds and publishes the site in site/ for hub-ctrl-man"
+target = "erlang"
+
+[dependencies]
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
