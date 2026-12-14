@@ -1,0 +1,37 @@
+[tools]
+erlang = "28.5"
+gleam = "1.19.2"
+rebar = "3.28.1"
+watchexec = "latest"
+"github:tectonic-typesetting/tectonic" = "0.17.0"
+
+[env]
+PORT = "1413"
+
+[tasks.test]
+description = "Controller decision logic"
+run = "gleam test"
+
+[tasks.cv]
+description = "Typeset site/cv/cv.tex into site/static/cv.pdf"
+dir = "site"
+sources = ["cv/*.tex"]
+outputs = ["static/cv.pdf"]
+run = "tectonic -X compile cv/cv.tex --outdir static"
+
+[tasks.build]
+description = "Build the static site into site/dist"
+depends = ["cv"]
+dir = "site"
+run = "gleam run -m site/build"
+
+[tasks.serve]
+description = "Build, then serve site/dist on 127.0.0.1:$PORT"
+dir = "site"
+depends = ["cv"]
+run = "gleam run -m site/build && DIST_DIRECTORY=dist gleam run"
+
+[tasks.dev]
+description = "serve, restarted on changes to src, blog and static"
+dir = "site"
+run = "watchexec -r --no-vcs-ignore -w src -w blog -w static -w cv -- mise run serve"

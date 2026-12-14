@@ -1,0 +1,104 @@
+% Classic: one column, EB Garamond, real small caps for section heads.
+% Butterick: 11.5pt, ~70 characters a line, 130% leading, 6pt between
+% entries, hollow bullets, no underline, no all caps.
+\documentclass[11pt]{article}
+\usepackage[a4paper, top=1.8cm, bottom=1.8cm, left=2.6cm, right=2.6cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{EBGaramond}[
+  Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+  BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic,
+  Numbers={OldStyle,Proportional}]
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\fontsize{11.5}{15}\selectfont
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\renewcommand{\section}[1]{%
+  \par\vspace{10pt}\nopagebreak
+  {\addfontfeatures{Letters=SmallCaps, LetterSpace=8}\MakeLowercase{#1}}%
+  \par\nopagebreak\vspace{4pt}}
+% \entry{where}{when}{what}{place}
+\newcommand{\entry}[4]{%
+  \par\vspace{4pt}\nopagebreak
+  \textbf{#1}\hfill#2\par\nopagebreak
+  \textit{#3}\hfill#4\par}
+\setlist[itemize]{label={\small$\circ$}, leftmargin=1.2em, topsep=2pt, itemsep=0pt, parsep=0pt}
+
+\begin{document}
+\fontsize{11.5}{15}\selectfont
+
+{\fontsize{17}{20}\selectfont Mike Vink}\par\vspace{3pt}
+Utrecht, the Netherlands \quad\textperiodcentered\quad
+\href{mailto:mike@vinkies.net}{mike@vinkies.net} \quad\textperiodcentered\quad
+\href{https://github.com/ivi-vink}{github.com/ivi-vink}
+
+\section{Profile}
+He prides himself on taking risky projects, has learned through
+experience the importance of truthful communication, and taking things
+day by day. Originally trained as a biochemist in protein structure
+determination, he became a self-taught programmer and Kubernetes and
+cloud engineer that values quality above all else. Currently he is
+pursuing what brings him fulfilment, is open to anything, and finds
+meaning in helping others.
+
+\section{Experience}
+\entry{Pionative}{Feb 2024 -- present}{Platform Engineer}{Utrecht}
+\begin{itemize}
+  \item Bootstrapped a job system for Kubernetes platforms at scale:
+    features, patches, communication.
+  \item Migrated configuration generation tooling to Go, enabling rapid
+    experimentation and extension.
+  \item Stuck around to be humbled by mistakes, and iterated on the
+    system together with the team.
+  \item Introduced cloud-native technology such as bootc to manage the
+    fleet of runners.
+  \item Provided customer specific support and consultancy.
+  \item Architected AWS, Azure, GCP, \textsc{stackit} and UpCloud
+    environments with Terraform and GitOps.
+  \item On call: incident response, root-cause analysis, better
+    observability and fixes contributed upstream.
+  \item Improved tooling: custom VPN tooling,
+    shared workflows, agentic tooling.
+\end{itemize}
+
+\entry{Stater}{Sep 2022 -- Feb 2024}{DevOps Engineer}{}
+\begin{itemize}
+  \item Ran Stater's Kubernetes platform, mostly \textsc{cncf}
+    components, and onboarded teams onto it.
+  \item Set up GitOps deployment pipelines with Argo~CD and Azure DevOps.
+  \item Managed on-premise infrastructure with Ansible and Terraform.
+\end{itemize}
+
+\entry{Sogyo}{May 2021 -- Aug 2022}{Software engineering trainee, then DevOps Engineer}{Utrecht}
+\begin{itemize}
+  \item Traineeship in software engineering, ending in a browser MMO in
+    Phaser with a Java Akka backend.
+  \item Placed at Stater for a year on its Kubernetes platform.
+\end{itemize}
+
+\section{Education}
+\entry{Utrecht University}{2018 -- 2021}{MSc Molecular and Cellular Life Sciences, minor Applied Data Science}{Utrecht}
+\begin{itemize}
+  \item Thesis, Structural Neurobiology: engineered a neuronal protein to
+    crystallise for X-ray diffraction.
+\end{itemize}
+\entry{Utrecht University}{2014 -- 2018}{BSc Molecular Life Sciences}{Utrecht}
+\begin{itemize}
+  \item Thesis, X-ray crystallography: controlling the enzymatic activity
+    of complement protein C1.
+\end{itemize}
+
+\section{Certification}
+Certified Kubernetes Administrator (\textsc{cka}), The Linux Foundation,
+first certified July 2022
+
+\section{Skills}
+Kubernetes, Talos, Helm, Argo~CD; Terraform, OpenTofu and Ansible; Vault;
+AWS, Azure, Google Cloud, \textsc{stackit}, UpCloud; Go, Python and Git.
+
+\end{document}
