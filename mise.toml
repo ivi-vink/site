@@ -35,3 +35,10 @@ run = "gleam run -m site/build && DIST_DIRECTORY=dist gleam run"
 description = "serve, restarted on changes to src, blog and static"
 dir = "site"
 run = "watchexec -r --no-vcs-ignore -w src -w blog -w static -w cv -- mise run serve"
+
+[tasks.birds]
+description = "Regenerate site/static/birds/finch-v-golden.svg (the nav icon) and check its layout"
+dir = "site"
+sources = ["birds/*.py"]
+outputs = ["static/birds/finch-v-golden.svg"]
+run = "svg=$(python3 -I birds/finch_v_golden.py) && printf '%s\\n' \"$svg\" > static/birds/finch-v-golden.svg"

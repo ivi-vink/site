@@ -125,7 +125,7 @@ fn nav() -> Element(Nil) {
   html.nav([], [
     html.div([], [
       html.a([attribute.class("logo"), attribute.href("/")], [
-        html.img([attribute.src("/birds/finch-gold.svg"), attribute.alt("Home")]),
+        html.img([attribute.src("/birds/finch-v-golden.svg"), attribute.alt("Home")]),
       ]),
       html.a([attribute.href("/about/")], [html.text("About")]),
     ]),

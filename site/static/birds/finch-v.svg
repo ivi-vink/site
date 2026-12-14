@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52" stroke="#282828" stroke-width="1.5" stroke-linejoin="round">
+  <defs>
+    <g id="finch">
+      <path d="M14 22 L12 29 L16 27 L20 29 L18 22 Z" fill="#3c3836"/>
+      <path d="M1 13 Q8 7 16 13 Q24 7 31 13 Q27 20 16 19 Q5 20 1 13 Z" fill="#3c3836"/>
+      <path d="M5 13.5 Q9 11 13 14" fill="none" stroke="#fbf1c7"/>
+      <path d="M27 13.5 Q23 11 19 14" fill="none" stroke="#fbf1c7"/>
+      <ellipse cx="16" cy="17" rx="4.5" ry="6.5" fill="#d79921"/>
+      <circle cx="16" cy="9.5" r="4" fill="#d79921"/>
+      <path d="M14.5 6.5 L16 3 L17.5 6.5 Z" fill="#d65d0e"/>
+    </g>
+  </defs>
+  <!-- wind splitting around the leader's beak -->
+  <g fill="none" stroke="#a89984" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 2">
+    <path d="M32 1 Q22 3 14 14"/>
+    <path d="M32 1 Q42 3 50 14"/>
+  </g>
+  <use href="#finch" transform="translate(19.2 4) scale(.8)"/>
+  <use href="#finch" transform="translate(12 21) scale(.5)"/>
+  <use href="#finch" transform="translate(36 21) scale(.5)"/>
+  <use href="#finch" transform="translate(0 35) scale(.5)"/>
+  <use href="#finch" transform="translate(48 35) scale(.5)"/>
+</svg>

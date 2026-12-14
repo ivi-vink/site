@@ -35,12 +35,12 @@ nav > div {
   gap: 1.5rem;
   max-width: 42rem;
   margin: 0 auto;
-  padding: 0.6rem 1.5rem;
+  padding: 0.3rem 1.5rem;
 }
 nav a { color: var(--fg); text-decoration: none; font-weight: 600; }
 nav a:hover { color: var(--orange); }
 nav .logo { display: flex; }
-nav .logo img { width: 36px; height: 36px; }
+nav .logo img { height: 72px; width: auto; }  /* wingspans: leader ~26px, back birds ~20px */
 
 main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem; }
 
